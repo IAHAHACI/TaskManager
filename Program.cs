@@ -34,6 +34,34 @@ class Program
         return outputChoice;
     }
 
+    public static void OutputOneTask(TaskItem task, bool statusOutput, string subOutputChoice)
+    {
+        Console.Write(task.Id + ". " + task.TaskName + " " + task.DateOfCreation);
+        if (statusOutput)
+        {
+            if (task.Done) Console.Write(" Виконане");
+            else Console.Write(" Не виконане");
+        }
+        Console.WriteLine();
+        if (subOutputChoice == "1")
+        {
+            OutputSubTasks(task);
+        }
+    }
+
+    private static void OutputSubTasks(TaskItem task)
+    {
+        if (task.subTasksList.Count > 0)
+        {
+            foreach (var subTask in task.subTasksList)
+            {
+                Console.Write($" {task.Id}." + subTask.subId + ". " + subTask.subTaskName);
+                if (subTask.subDone) Console.WriteLine(" Виконане");
+                else Console.WriteLine(" Не виконане");
+            }
+        }
+    }
+
     public static string InputTaskName()
     {
         string task;
@@ -72,23 +100,26 @@ class Program
                     Console.WriteLine("Додати підзавдання до завдання? (1 - так / 2 - ні)");
                     string tempChoice = Console.ReadLine();
 
-                    int subNumber = 1;
-                    while (tempChoice != "2")
+                    while (true)
                     {
                         if (tempChoice == "1")
                         {
                             Console.WriteLine("Введіть підзавдання: ");
                             string subTaskName = InputTaskName();
-                            TaskManager.CreateSubTask(tempTask, subTaskName, subNumber);
-                            subNumber++;
+                            TaskManager.CreateSubTask(tempTask, subTaskName);
                             Console.WriteLine("Додати ще одне? (1 - так / 2 - ні)");
                         }
-                        else if (tempChoice != "2")
+                        else if (tempChoice == "2")
+                        {
+                            break;
+                        }
+                        else
                         {
                             Console.WriteLine("Введіть коректне значення!");
                         }
                         tempChoice = Console.ReadLine();
                     }
+
                     taskList.Add(tempTask);
                     break;
                 case 2:
@@ -129,7 +160,22 @@ class Program
                 case 4:
                     string subOutputChoice = "0";
                     string mainTaskChoice = OutputChoice(out subOutputChoice);
-                    TaskManager.OutputTasks(taskList, mainTaskChoice, subOutputChoice);
+                    List<TaskItem> tasksToOutput = TaskManager.GetTasksList(taskList, mainTaskChoice);
+
+                    bool statusOutput = false;
+                    if (mainTaskChoice == "1") statusOutput = true;
+
+                    if (tasksToOutput.Count == 0)
+                    {
+                        Console.WriteLine("Список пустий");
+                        break;
+                    }
+
+                    foreach (var task in tasksToOutput)
+                    {
+                        OutputOneTask(task, statusOutput, subOutputChoice);
+                    }
+
                     Console.WriteLine();
                     break;
                 case 5:

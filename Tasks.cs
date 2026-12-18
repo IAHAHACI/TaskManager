@@ -2,11 +2,11 @@ class TaskManager
 {
     private static int nextId = 1;
 
-    public static void CreateSubTask(TaskItem task1, string subName, int subNumber)
+    public static void CreateSubTask(TaskItem task1, string subName)
     {
         var subTask1 = new SubTask();
         subTask1.subTaskName = subName;
-        subTask1.subId = subNumber;
+        subTask1.subId = task1.subTasksList.Count + 1;
         task1.subTasksList.Add(subTask1);
     }
 
@@ -20,69 +20,32 @@ class TaskManager
         return task1;
     }
 
-    private static void OutputSubTasks(TaskItem task, string subOutputChoice)
+    public static List<TaskItem> GetTasksList(List<TaskItem> list, string outputChoice)
     {
-        if (subOutputChoice == "1" && task.subTasksList.Count > 0)
-        {
-            foreach (var subTask in task.subTasksList)
-            {
-                Console.Write($" {task.Id}." + subTask.subId + ". " + subTask.subTaskName);
-                if (subTask.subDone) Console.WriteLine(" Виконане");
-                else Console.WriteLine(" Не виконане");
-            }
-        }
-    }
-
-    public static bool OutputTasks(List<TaskItem> list, string outputChoice, string subOutputChoice)
-    {
-        if (list.Count <= 0)
-        {
-            return false;
-        }
-        else
-        {
-            bool allTasksDone = true;
-            foreach (var task in list)
-            {
-                if (task.Done == false)
-                {
-                    allTasksDone = false;
-                }
-            }
-            if (allTasksDone) return false;
-        }
+        List<TaskItem> tasksToOutput = new List<TaskItem>();
 
         foreach (var task in list)
         {
             switch (outputChoice)
             {
                 case "1":
-                    Console.Write(task.Id + ". " + task.TaskName + " " + task.DateOfCreation);
-                    if (task.Done) Console.WriteLine(" Виконане");
-                    else Console.WriteLine(" Не виконане");
-                    OutputSubTasks(task, subOutputChoice);
-                    break;
+                    return list;
                 case "2":
                     if (!task.Done)
                     {
-                        Console.WriteLine(task.Id + ". " + task.TaskName + " " + task.DateOfCreation);
-
-                        OutputSubTasks(task, subOutputChoice);
+                        tasksToOutput.Add(task);
                     }
                     break;
                 case "3":
                     if (task.Done)
                     {
-                        Console.WriteLine(task.Id + ". " + task.TaskName + " " + task.DateOfCreation);
-                        OutputSubTasks(task, subOutputChoice);
+                        tasksToOutput.Add(task);
                     }
-                    break;
-                default:
-                    Console.WriteLine("Err: Не вдалося вивести завдання");
                     break;
             }
         }
-        return true;
+
+        return tasksToOutput;
     }
 
     public static bool DeleteTask(List<TaskItem> list, string taskNumber)
