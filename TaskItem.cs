@@ -15,12 +15,17 @@ class TaskItem
     public int Id { get; set; }
     public bool Done { get; private set; } = false;
     public string TaskName { get; set; }
-    public DateTime DateOfCreation { get; set; }
+    public DateTime DateOfCreation { get; private set; }
     private List<SubTask> subTasksList = new List<SubTask>();
 
     public IReadOnlyList<SubTask> SubTasks
     {
         get { return subTasksList; }
+    }
+
+    public void SetCurrentDate()
+    {
+        DateOfCreation = DateTime.Now;
     }
 
     public void MarkAsDone()
@@ -35,7 +40,7 @@ class TaskItem
 
     public int SubTaskSearch(int subTaskId, SubTaskComparer comparer)
     {
-        SubTask temp = new SubTask();
+        SubTask temp = new();
         temp.SubId = subTaskId;
         subTasksList.Sort(comparer);
         int subTaskNumTemp = subTasksList.BinarySearch(temp, comparer);
