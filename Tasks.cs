@@ -1,35 +1,41 @@
 class TaskManager
 {
-    private static int nextId = 1;
+    private int nextId = 1;
+    private readonly List<TaskItem> taskList = [];
 
-    public static void CreateSubTask(TaskItem task1, string subName)
+    public void CreateSubTask(TaskItem task1, string subName)
     {
-        var subTask1 = new SubTask();
-        subTask1.subTaskName = subName;
-        subTask1.subId = task1.subTasksList.Count + 1;
-        task1.subTasksList.Add(subTask1);
+        var subTask1 = new SubTask
+        {
+            SubTaskName = subName,
+            SubId = task1.SubTasks.Count + 1
+        };
+        task1.AddSubTask(subTask1);
     }
 
     public TaskItem CreateTask(string taskName)
     {
-        var task1 = new TaskItem();
-        task1.TaskName = taskName;
-        task1.Id = nextId;
-        task1.DateOfCreation = DateTime.Now;
+        var task = new TaskItem
+        {
+            TaskName = taskName,
+            Id = nextId,
+            DateOfCreation = DateTime.Now
+        };
         nextId++;
-        return task1;
+        taskList.Add(task);
+        return task;
     }
 
-    public static List<TaskItem> GetTasksList(List<TaskItem> list, string outputChoice)
+    public List<TaskItem> GetTasksList(string outputChoice)
     {
-        List<TaskItem> tasksToOutput = new List<TaskItem>();
+        List<TaskItem> tasksToOutput = [];
 
-        foreach (var task in list)
+        if (outputChoice == "1") return new List<TaskItem>(taskList);
+
+        foreach (var task in taskList)
         {
             switch (outputChoice)
             {
-                case "1":
-                    return list;
                 case "2":
                     if (!task.Done)
                     {
@@ -48,45 +54,44 @@ class TaskManager
         return tasksToOutput;
     }
 
-    public static bool DeleteTask(List<TaskItem> list, string taskNumber)
+    public bool DeleteTask(string taskNumber)
     {
-        if (list.Count <= 0) return false;
+        if (taskList.Count <= 0) return false;
 
-        TaskComparer comparer = new TaskComparer();
-        TaskItem temp = new TaskItem();
+        TaskComparer comparer = new();
+        TaskItem temp = new();
 
         if (!int.TryParse(taskNumber, out int taskNum)) return false;
 
         temp.Id = taskNum;
-        list.Sort(comparer);
-        int index = list.BinarySearch(temp, comparer);
+        taskList.Sort(comparer);
+        int index = taskList.BinarySearch(temp, comparer);
 
         if (index >= 0)
         {
-            list.RemoveAt(index);
+            taskList.RemoveAt(index);
             return true;
         }
         return false;
     }
 
-    public static bool MarkAsDone(List<TaskItem> list, string taskNumber, string subTaskNumber, string choice)
+    public bool MarkAsDone(string taskNumber, string subTaskNumber, string choice)
     {
-        if (list.Count <= 0) return false;
+        if (taskList.Count <= 0) return false;
 
-        TaskComparer comparer = new TaskComparer();
-        SubTaskComparer subComparer = new SubTaskComparer();
-        TaskItem temp = new TaskItem();
-        SubTask subTaskTemp = new SubTask();
+        TaskComparer comparer = new();
+        SubTaskComparer subComparer = new();
+        TaskItem temp = new();
 
         if (!int.TryParse(taskNumber, out int taskNum)) return false;
 
         temp.Id = taskNum;
-        list.Sort(comparer);
-        int taskTemp = list.BinarySearch(temp, comparer);
+        taskList.Sort(comparer);
+        int taskTemp = taskList.BinarySearch(temp, comparer);
         TaskItem task;
 
         if (taskTemp >= 0)
-            task = list[taskTemp];
+            task = taskList[taskTemp];
         else
             return false;
 
@@ -94,13 +99,10 @@ class TaskManager
         {
             if (!int.TryParse(subTaskNumber, out int subTaskNum)) return false;
 
-            subTaskTemp.subId = subTaskNum;
-
-            task.subTasksList.Sort(subComparer);
-            int subTaskNumTemp = task.subTasksList.BinarySearch(subTaskTemp, subComparer);
+            int subTaskNumTemp = task.SubTaskSearch(subTaskNum, subComparer);
             if (!(subTaskNumTemp >= 0)) return false;
 
-            task.subTasksList[subTaskNumTemp].MarkAsDone();
+            task.SubTasks[subTaskNumTemp].MarkAsDone();
             return true;
         }
         else if (choice == "2")

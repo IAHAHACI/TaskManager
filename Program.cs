@@ -51,12 +51,12 @@ class Program
 
     private static void OutputSubTasks(TaskItem task)
     {
-        if (task.subTasksList.Count > 0)
+        if (task.SubTasks.Count > 0)
         {
-            foreach (var subTask in task.subTasksList)
+            foreach (var subTask in task.SubTasks)
             {
-                Console.Write($" {task.Id}." + subTask.subId + ". " + subTask.subTaskName);
-                if (subTask.subDone) Console.WriteLine(" Виконане");
+                Console.Write($" {task.Id}." + subTask.SubId + ". " + subTask.SubTaskName);
+                if (subTask.SubDone) Console.WriteLine(" Виконане");
                 else Console.WriteLine(" Не виконане");
             }
         }
@@ -77,7 +77,7 @@ class Program
     static void Main(string[] args)
     {
         TaskManager tasks = new TaskManager();
-        List<TaskItem> taskList = new List<TaskItem>();
+
         int choice;
 
         while (true)
@@ -106,27 +106,22 @@ class Program
                         {
                             Console.WriteLine("Введіть підзавдання: ");
                             string subTaskName = InputTaskName();
-                            TaskManager.CreateSubTask(tempTask, subTaskName);
+                            tasks.CreateSubTask(tempTask, subTaskName);
                             Console.WriteLine("Додати ще одне? (1 - так / 2 - ні)");
                         }
-                        else if (tempChoice == "2")
-                        {
-                            break;
-                        }
+                        else if
+                            (tempChoice == "2") break;
                         else
-                        {
                             Console.WriteLine("Введіть коректне значення!");
-                        }
+
                         tempChoice = Console.ReadLine();
                     }
-
-                    taskList.Add(tempTask);
                     break;
                 case 2:
                     string TaskNumberToDelete;
                     Console.Write("Введіть номер завдання, яке треба видалити: ");
                     TaskNumberToDelete = Console.ReadLine();
-                    if (TaskManager.DeleteTask(taskList, TaskNumberToDelete))
+                    if (tasks.DeleteTask(TaskNumberToDelete))
                         Console.WriteLine("Завдання видалено успішно!");
                     else
                         Console.WriteLine("Не вдалося видалити завдання");
@@ -151,16 +146,16 @@ class Program
                         SubTaskNumberToMark = Console.ReadLine();
                     }
 
-                    if (TaskManager.MarkAsDone(taskList, TaskNumberToMark, SubTaskNumberToMark, SubTaskChoice))
+                    if (tasks.MarkAsDone(TaskNumberToMark, SubTaskNumberToMark, SubTaskChoice))
                         Console.WriteLine("Завдання помічено, як виконане!");
                     else
                         Console.WriteLine("Не вдалося помітити завдання як виконане");
 
                     break;
                 case 4:
-                    string subOutputChoice = "0";
+                    string subOutputChoice;
                     string mainTaskChoice = OutputChoice(out subOutputChoice);
-                    List<TaskItem> tasksToOutput = TaskManager.GetTasksList(taskList, mainTaskChoice);
+                    List<TaskItem> tasksToOutput = tasks.GetTasksList(mainTaskChoice);
 
                     bool statusOutput = false;
                     if (mainTaskChoice == "1") statusOutput = true;
