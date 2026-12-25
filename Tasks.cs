@@ -9,29 +9,18 @@ namespace TaskManagerApp
         {
             TaskComparer comparer = new();
             taskList.Sort(comparer);
-            TaskItem temp = new();
-            temp.Id = taskId;
+            TaskItem temp = new(taskId);
             int index = taskList.BinarySearch(temp, comparer);
 
             if (index < 0) return false;
 
-            var subTask1 = new SubTask
-            {
-                SubTaskName = subName,
-                SubId = taskList[index].SubTasks.Count + 1
-            };
-            taskList[index].AddSubTask(subTask1);
+            taskList[index].AddSubTask(subName);
             return true;
         }
 
         public int CreateTask(string taskName)
         {
-            var task = new TaskItem
-            {
-                TaskName = taskName,
-                Id = nextId,
-            };
-            task.SetCurrentDate();
+            var task = new TaskItem(taskName, nextId);
             nextId++;
             taskList.Add(task);
             return task.Id;
@@ -70,10 +59,7 @@ namespace TaskManagerApp
             if (taskList.Count <= 0) return false;
 
             TaskComparer comparer = new();
-            TaskItem temp = new()
-            {
-                Id = taskNumber
-            };
+            TaskItem temp = new(taskNumber);
 
             taskList.Sort(comparer);
             int index = taskList.BinarySearch(temp, comparer);
@@ -89,8 +75,8 @@ namespace TaskManagerApp
         private TaskItem? FindTask(int taskNumber)
         {
             TaskComparer comparer = new();
-            TaskItem temp = new();
-            temp.Id = taskNumber;
+            TaskItem temp = new(taskNumber);
+
             taskList.Sort(comparer);
             int taskTemp = taskList.BinarySearch(temp, comparer);
 
