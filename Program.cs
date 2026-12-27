@@ -1,4 +1,7 @@
-﻿namespace TaskManagerApp
+﻿using TaskManager.Core;
+using TaskManager.Core.Models;
+
+namespace ToDoList
 {
     class Program
     {
@@ -79,7 +82,7 @@
 
         static void Main(string[] args)
         {
-            TaskManager tasks = new();
+            TaskManager.Core.TaskManager tasks = new();
 
             int choice;
 
@@ -105,7 +108,7 @@
                         {
                             tempId = tasks.CreateTask(temp);
                         }
-                        catch(ArgumentException ex)
+                        catch (ArgumentException ex)
                         {
                             Console.WriteLine(ex.Message);
                             break;
@@ -147,128 +150,128 @@
                         }
                         break;
                     case 2:
-                            string? TaskNumberToDelete;
-                            Console.Write("Введіть номер завдання, яке треба видалити: ");
-                            TaskNumberToDelete = Console.ReadLine();
-                            if (!int.TryParse(TaskNumberToDelete, out int taskNum))
-                            {
-                                Console.WriteLine("Введіть коректне значення!");
-                                break;
-                            }
-
-                            if (tasks.DeleteTask(taskNum))
-                                Console.WriteLine("Завдання видалено успішно!");
-                            else
-                                Console.WriteLine("Не вдалося видалити завдання");
-
+                        string? TaskNumberToDelete;
+                        Console.Write("Введіть номер завдання, яке треба видалити: ");
+                        TaskNumberToDelete = Console.ReadLine();
+                        if (!int.TryParse(TaskNumberToDelete, out int taskNum))
+                        {
+                            Console.WriteLine("Введіть коректне значення!");
                             break;
-                        case 3:
-                            string? taskNumberToMark;
-                            int taskNumberToMarkTemp;
-                            bool taskDone;
+                        }
+
+                        if (tasks.DeleteTask(taskNum))
+                            Console.WriteLine("Завдання видалено успішно!");
+                        else
+                            Console.WriteLine("Не вдалося видалити завдання");
+
+                        break;
+                    case 3:
+                        string? taskNumberToMark;
+                        int taskNumberToMarkTemp;
+                        bool taskDone;
+                        do
+                        {
+                            taskDone = false;
+                            Console.Write("Введіть номер завдання, якому треба змінити статус: ");
+                            taskNumberToMark = Console.ReadLine();
+                            if (!int.TryParse(taskNumberToMark, out taskNumberToMarkTemp))
+                                Console.WriteLine("Введіть коректне значення! ");
+                            else
+                                taskDone = true;
+                        } while (!taskDone || taskNumberToMarkTemp <= 0);
+
+                        string? subTaskChoice;
+                        string? subTaskNumberToMark;
+                        int subTaskTempChoice;
+                        int subTaskNumberToMarkTemp = 0;
+
+                        do
+                        {
+                            Console.Write("Треба редагувати підзавдання? (1 - так / 2 - ні): ");
+                            subTaskChoice = Console.ReadLine();
+
+                            if (!int.TryParse(subTaskChoice, out subTaskTempChoice))
+                                Console.WriteLine("Введіть коректне значення! ");
+
+                        } while (subTaskTempChoice != 1 && subTaskTempChoice != 2);
+
+                        if (subTaskTempChoice == 1)
+                        {
+                            bool subTaskDone;
                             do
                             {
-                                taskDone = false;
-                                Console.Write("Введіть номер завдання, якому треба змінити статус: ");
-                                taskNumberToMark = Console.ReadLine();
-                                if (!int.TryParse(taskNumberToMark, out taskNumberToMarkTemp))
+                                subTaskDone = false;
+                                Console.Write("Введіть номер підзавдання: ");
+                                subTaskNumberToMark = Console.ReadLine();
+                                if (!int.TryParse(subTaskNumberToMark, out subTaskNumberToMarkTemp))
                                     Console.WriteLine("Введіть коректне значення! ");
                                 else
-                                    taskDone = true;
-                            } while (!taskDone || taskNumberToMarkTemp <= 0);
+                                    subTaskDone = true;
 
-                            string? subTaskChoice;
-                            string? subTaskNumberToMark;
-                            int subTaskTempChoice;
-                            int subTaskNumberToMarkTemp = 0;
+                            } while (!subTaskDone || subTaskNumberToMarkTemp <= 0);
+                        }
 
-                            do
+                        if (subTaskTempChoice == 2)
+                        {
+                            if (tasks.MarkTaskAsDone(taskNumberToMarkTemp))
                             {
-                                Console.Write("Треба редагувати підзавдання? (1 - так / 2 - ні): ");
-                                subTaskChoice = Console.ReadLine();
-
-                                if (!int.TryParse(subTaskChoice, out subTaskTempChoice))
-                                    Console.WriteLine("Введіть коректне значення! ");
-
-                            } while (subTaskTempChoice != 1 && subTaskTempChoice != 2);
-
-                            if (subTaskTempChoice == 1)
-                            {
-                                bool subTaskDone;
-                                do
-                                {
-                                    subTaskDone = false;
-                                    Console.Write("Введіть номер підзавдання: ");
-                                    subTaskNumberToMark = Console.ReadLine();
-                                    if (!int.TryParse(subTaskNumberToMark, out subTaskNumberToMarkTemp))
-                                        Console.WriteLine("Введіть коректне значення! ");
-                                    else
-                                        subTaskDone = true;
-
-                                } while (!subTaskDone || subTaskNumberToMarkTemp <= 0);
-                            }
-
-                            if (subTaskTempChoice == 2)
-                            {
-                                if (tasks.MarkTaskAsDone(taskNumberToMarkTemp))
-                                {
-                                    Console.WriteLine("Завдання помічено, як виконане!");
-                                    break;
-                                }
-                            }
-                            else if (subTaskTempChoice == 1)
-                            {
-                                if (tasks.MarkSubTaskAsDone(taskNumberToMarkTemp, subTaskNumberToMarkTemp))
-                                {
-                                    Console.WriteLine("Підзавдання помічено, як виконане!");
-                                    break;
-                                }
-                            }
-
-                            Console.WriteLine("Не вдалося помітити завдання як виконане");
-                            break;
-                        case 4:
-                            string? subOutputChoice;
-                            int mainTaskChoice = OutputChoice(out subOutputChoice);
-                            TaskFilter filter = TaskFilter.All;
-                            switch (mainTaskChoice)
-                            {
-                                case 1:
-                                    filter = TaskFilter.All;
-                                    break;
-                                case 2:
-                                    filter = TaskFilter.Active;
-                                    break;
-                                case 3:
-                                    filter = TaskFilter.Completed;
-                                    break;
-                            }
-
-                            List<TaskItem> tasksToOutput = tasks.GetTasksList(filter);
-
-                            bool statusOutput = false;
-                            if (mainTaskChoice == 1) statusOutput = true;
-
-                            if (tasksToOutput.Count == 0)
-                            {
-                                Console.WriteLine("Список пустий");
+                                Console.WriteLine("Завдання помічено, як виконане!");
                                 break;
                             }
-
-                            foreach (var task in tasksToOutput)
+                        }
+                        else if (subTaskTempChoice == 1)
+                        {
+                            if (tasks.MarkSubTaskAsDone(taskNumberToMarkTemp, subTaskNumberToMarkTemp))
                             {
-                                OutputOneTask(task, statusOutput, subOutputChoice);
+                                Console.WriteLine("Підзавдання помічено, як виконане!");
+                                break;
                             }
+                        }
 
-                            Console.WriteLine();
-                            break;
-                        case 5:
-                            return;
-                        default:
-                            Console.WriteLine("Введено не вірне значення!");
+                        Console.WriteLine("Не вдалося помітити завдання як виконане");
+                        break;
+                    case 4:
+                        string? subOutputChoice;
+                        int mainTaskChoice = OutputChoice(out subOutputChoice);
+                        TaskFilter filter = TaskFilter.All;
+                        switch (mainTaskChoice)
+                        {
+                            case 1:
+                                filter = TaskFilter.All;
+                                break;
+                            case 2:
+                                filter = TaskFilter.Active;
+                                break;
+                            case 3:
+                                filter = TaskFilter.Completed;
+                                break;
+                        }
+
+                        List<TaskItem> tasksToOutput = tasks.GetTasksList(filter);
+
+                        bool statusOutput = false;
+                        if (mainTaskChoice == 1) statusOutput = true;
+
+                        if (tasksToOutput.Count == 0)
+                        {
+                            Console.WriteLine("Список пустий");
                             break;
                         }
+
+                        foreach (var task in tasksToOutput)
+                        {
+                            OutputOneTask(task, statusOutput, subOutputChoice);
                         }
+
+                        Console.WriteLine();
+                        break;
+                    case 5:
+                        return;
+                    default:
+                        Console.WriteLine("Введено не вірне значення!");
+                        break;
+                }
+            }
         }
     }
 }
