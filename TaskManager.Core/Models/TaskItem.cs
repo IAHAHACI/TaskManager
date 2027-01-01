@@ -1,13 +1,19 @@
+using System.Text.Json.Serialization;
 using TaskManager.Core;
 
 namespace TaskManager.Core.Models
 {
     public class TaskItem
     {
+        [JsonInclude]
         public int Id { get; private set; }
+        [JsonInclude]
         public bool Done { get; private set; } = false;
+        [JsonInclude]
         public string TaskName { get; private set; }
+        [JsonInclude]
         public DateTime DateOfCreation { get; private set; }
+        [JsonInclude]
         private List<SubTask> subTasksList = new List<SubTask>();
 
         public TaskItem(int taskId)

@@ -7,6 +7,7 @@
   <ItemGroup>
   	<Compile Remove="TaskManager.Core/**/*.cs" />
     <Compile Remove="TaskManager.Tests/**/*.cs" />
+    <Compile Remove="TaskManager.WPF/**/*.cs" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -1,9 +1,14 @@
+using System.Text.Json.Serialization;
+
 namespace TaskManager.Core.Models
 {
     public class SubTask
     {
+        [JsonInclude]
         public int SubId { get; private set; }
+        [JsonInclude]
         public bool SubDone { get; private set; } = false;
+        [JsonInclude]
         public string SubTaskName { get; private set; }
 
         public SubTask(int subId)
@@ -12,6 +17,7 @@ namespace TaskManager.Core.Models
             SubId = subId;
         }
 
+        [JsonConstructor]
         public SubTask(string subTaskName, int subId)
         {
             if (string.IsNullOrWhiteSpace(subTaskName))

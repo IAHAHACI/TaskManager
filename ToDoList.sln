@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.Core", "TaskMan
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.Tests", "TaskManager.Tests\TaskManager.Tests.csproj", "{1A9F3523-C389-4F70-B308-B200047359FE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.WPF", "TaskManager.WPF\TaskManager.WPF\TaskManager.WPF.csproj", "{F80CCC02-B17B-5ACB-DF91-6AA0978A6B58}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,8 +57,23 @@ Global
 		{1A9F3523-C389-4F70-B308-B200047359FE}.Release|x64.Build.0 = Release|Any CPU
 		{1A9F3523-C389-4F70-B308-B200047359FE}.Release|x86.ActiveCfg = Release|Any CPU
 		{1A9F3523-C389-4F70-B308-B200047359FE}.Release|x86.Build.0 = Release|Any CPU
+		{F80CCC02-B17B-5ACB-DF91-6AA0978A6B58}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F80CCC02-B17B-5ACB-DF91-6AA0978A6B58}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F80CCC02-B17B-5ACB-DF91-6AA0978A6B58}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{F80CCC02-B17B-5ACB-DF91-6AA0978A6B58}.Debug|x64.Build.0 = Debug|Any CPU
+		{F80CCC02-B17B-5ACB-DF91-6AA0978A6B58}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{F80CCC02-B17B-5ACB-DF91-6AA0978A6B58}.Debug|x86.Build.0 = Debug|Any CPU
+		{F80CCC02-B17B-5ACB-DF91-6AA0978A6B58}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F80CCC02-B17B-5ACB-DF91-6AA0978A6B58}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F80CCC02-B17B-5ACB-DF91-6AA0978A6B58}.Release|x64.ActiveCfg = Release|Any CPU
+		{F80CCC02-B17B-5ACB-DF91-6AA0978A6B58}.Release|x64.Build.0 = Release|Any CPU
+		{F80CCC02-B17B-5ACB-DF91-6AA0978A6B58}.Release|x86.ActiveCfg = Release|Any CPU
+		{F80CCC02-B17B-5ACB-DF91-6AA0978A6B58}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3492D409-D42F-476D-987F-F7EFBD74876D}
 	EndGlobalSection
 EndGlobal

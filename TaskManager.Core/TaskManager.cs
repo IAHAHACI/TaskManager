@@ -1,4 +1,5 @@
 ﻿using TaskManager.Core.Models;
+using TaskManager.Core.Storage;
 
 namespace TaskManager.Core
 {
@@ -6,6 +7,17 @@ namespace TaskManager.Core
     {
         private int nextId = 1;
         private readonly List<TaskItem> taskList = [];
+        private readonly TaskStorage storage = new();
+
+        public TaskManager()
+        {
+            List<TaskItem> loadedTasks = storage.LoadTaskListFile() ?? [];
+
+            taskList.AddRange(loadedTasks);
+
+            if (taskList.Count > 0)
+                nextId = taskList.Max(task => task.Id) + 1;
+        }
 
         public bool CreateSubTask(int taskId, string subName)
         {
@@ -17,6 +29,7 @@ namespace TaskManager.Core
             if (index < 0) return false;
 
             taskList[index].AddSubTask(subName);
+            storage.SaveTaskListToFile(taskList);
             return true;
         }
 
@@ -25,6 +38,7 @@ namespace TaskManager.Core
             var task = new TaskItem(taskName, nextId);
             nextId++;
             taskList.Add(task);
+            storage.SaveTaskListToFile(taskList);
             return task.Id;
         }
 
@@ -69,6 +83,7 @@ namespace TaskManager.Core
             if (index >= 0)
             {
                 taskList.RemoveAt(index);
+                storage.SaveTaskListToFile(taskList);
                 return true;
             }
             return false;
@@ -94,6 +109,8 @@ namespace TaskManager.Core
             if (task == null) return false;
 
             task.MarkAsDone();
+
+            storage.SaveTaskListToFile(taskList);
             return true;
         }
 
@@ -107,6 +124,7 @@ namespace TaskManager.Core
             if (subTaskIdTemp < 0) return false;
 
             task.SubTasks[subTaskIdTemp].MarkAsDone();
+            storage.SaveTaskListToFile(taskList);
             return true;
         }
     }
